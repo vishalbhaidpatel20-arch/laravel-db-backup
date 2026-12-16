@@ -2,6 +2,8 @@
 
 Gzipped MySQL/MariaDB backups for Laravel, with a run history and a dashboard.
 
+![The backup dashboard](docs/dashboard.png)
+
 ## Use
 
 ```bash
