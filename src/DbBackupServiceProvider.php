@@ -1,10 +1,10 @@
 <?php
 
-namespace VishalPatel\DbBackup;
+namespace DbBackup;
 
+use DbBackup\Commands\BackupDatabase;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
-use VishalPatel\DbBackup\Commands\BackupDatabase;
 
 class DbBackupServiceProvider extends ServiceProvider
 {

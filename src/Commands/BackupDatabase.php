@@ -1,10 +1,10 @@
 <?php
 
-namespace VishalPatel\DbBackup\Commands;
+namespace DbBackup\Commands;
 
+use DbBackup\BackupRunner;
 use Illuminate\Console\Command;
 use Throwable;
-use VishalPatel\DbBackup\BackupRunner;
 
 class BackupDatabase extends Command
 {

@@ -1,8 +1,27 @@
 {
     "name": "vishalbhaidpatel20-arch/db-backup",
     "description": "Gzipped MySQL/MariaDB backups for Laravel, with a run history and a dashboard.",
+    "keywords": [
+        "laravel",
+        "database",
+        "backup",
+        "mysql",
+        "mariadb",
+        "mysqldump",
+        "dashboard"
+    ],
+    "homepage": "https://github.com/vishalbhaidpatel20-arch/laravel-db-backup",
+    "support": {
+        "issues": "https://github.com/vishalbhaidpatel20-arch/laravel-db-backup/issues",
+        "source": "https://github.com/vishalbhaidpatel20-arch/laravel-db-backup"
+    },
     "type": "library",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Vishal Patel"
+        }
+    ],
     "require": {
         "php": "^8.3",
         "ext-zlib": "*",
@@ -13,16 +32,35 @@
         "illuminate/routing": "^13.0",
         "illuminate/support": "^13.0"
     },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "orchestra/testbench": "^11.0",
+        "phpunit/phpunit": "^12.0"
+    },
     "autoload": {
         "psr-4": {
-            "VishalPatel\\DbBackup\\": "src/"
+            "DbBackup\\": "src/"
         }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DbBackup\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "pint --test",
+        "format": "pint"
     },
     "extra": {
         "laravel": {
             "providers": [
-                "VishalPatel\\DbBackup\\DbBackupServiceProvider"
+                "DbBackup\\DbBackupServiceProvider"
             ]
         }
-    }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
 }

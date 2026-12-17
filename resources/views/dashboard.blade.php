@@ -71,7 +71,7 @@
 
         <div class="cards">
             <div class="card"><span>Total</span><strong>{{ $total }}</strong></div>
-            @foreach(\VishalPatel\DbBackup\Models\BackupRun::STATUSES as $name)
+            @foreach(\DbBackup\Models\BackupRun::STATUSES as $name)
                 <div class="card"><span>{{ $name === 'success' ? 'Successful' : ucfirst($name) }}</span><strong>{{ $counts[$name] ?? 0 }}</strong></div>
             @endforeach
             <div class="card"><span>Last successful</span><strong>{{ $lastSuccess?->finished_at->diffForHumans() ?? 'Never' }}</strong></div>
@@ -81,7 +81,7 @@
 
         <div class="bar">
             <a href="{{ route('db-backup.index') }}" @class(['on' => ! $status])>All</a>
-            @foreach(\VishalPatel\DbBackup\Models\BackupRun::STATUSES as $name)
+            @foreach(\DbBackup\Models\BackupRun::STATUSES as $name)
                 <a href="{{ route('db-backup.index', ['status' => $name]) }}" @class(['on' => $status === $name])>{{ $name === 'success' ? 'Successful' : ucfirst($name) }}</a>
             @endforeach
             <form method="post" action="{{ route('db-backup.store') }}">@csrf<button class="primary">Back up now</button></form>

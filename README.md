@@ -1,10 +1,27 @@
 # laravel-db-backup
 
+[![tests](https://github.com/vishalbhaidpatel20-arch/laravel-db-backup/actions/workflows/tests.yml/badge.svg)](https://github.com/vishalbhaidpatel20-arch/laravel-db-backup/actions/workflows/tests.yml)
+![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777bb4)
+![Laravel 13](https://img.shields.io/badge/Laravel-13-ff2d20)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Gzipped MySQL/MariaDB backups for Laravel, with a run history and a dashboard.
+
+- One Artisan command: `php artisan db:backup`
+- A dashboard to back up now, retry, download and delete
+- Old backups are pruned automatically
+- The database password never appears on the command line
 
 ![The backup dashboard](docs/dashboard.png)
 
-## Use
+## Requirements
+
+- PHP 8.3 or newer, with the `zlib` extension
+- Laravel 13
+- MySQL or MariaDB
+- `mysqldump` on the server (set `DB_BACKUP_MYSQLDUMP` to its full path if it is not on `PATH`)
+
+## Installation and usage
 
 ```bash
 composer config repositories.db-backup git https://github.com/vishalbhaidpatel20-arch/laravel-db-backup.git
@@ -40,3 +57,27 @@ keep `path` outside `public/` and use HTTPS.
 ```bash
 gunzip -c FILE.sql.gz | mysql -u USER -p DBNAME
 ```
+
+## Testing
+
+```bash
+composer install
+composer test
+composer lint
+```
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE). Anyone may use, change and share this package, including in commercial projects.

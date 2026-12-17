@@ -1,6 +1,6 @@
 <?php
 
-namespace VishalPatel\DbBackup\Models;
+namespace DbBackup\Models;
 
 use Illuminate\Database\Eloquent\Model;
 

@@ -1,7 +1,7 @@
 <?php
 
+use DbBackup\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
-use VishalPatel\DbBackup\Http\Controllers\DashboardController;
 
 Route::middleware([...config('db-backup.dashboard.middleware'), 'can:viewDbBackup'])
     ->prefix(config('db-backup.dashboard.path'))

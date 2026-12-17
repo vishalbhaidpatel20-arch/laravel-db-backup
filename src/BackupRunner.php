@@ -1,13 +1,13 @@
 <?php
 
-namespace VishalPatel\DbBackup;
+namespace DbBackup;
 
+use DbBackup\Models\BackupRun;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use RuntimeException;
 use Throwable;
-use VishalPatel\DbBackup\Models\BackupRun;
 
 /**
  * Makes one backup and records it. The command and the queued job both use this, so they behave the same.

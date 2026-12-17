@@ -1,12 +1,12 @@
 <?php
 
-namespace VishalPatel\DbBackup\Jobs;
+namespace DbBackup\Jobs;
 
+use DbBackup\BackupRunner;
+use DbBackup\Models\BackupRun;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Throwable;
-use VishalPatel\DbBackup\BackupRunner;
-use VishalPatel\DbBackup\Models\BackupRun;
 
 /** A backup asked for on the dashboard. Its history row is created first, so it shows as pending until a worker takes it. */
 class RunBackup implements ShouldQueue

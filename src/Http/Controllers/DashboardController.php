@@ -1,17 +1,17 @@
 <?php
 
-namespace VishalPatel\DbBackup\Http\Controllers;
+namespace DbBackup\Http\Controllers;
 
 use Carbon\CarbonImmutable;
+use DbBackup\BackupRunner;
+use DbBackup\Jobs\RunBackup;
+use DbBackup\Models\BackupRun;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
-use VishalPatel\DbBackup\BackupRunner;
-use VishalPatel\DbBackup\Jobs\RunBackup;
-use VishalPatel\DbBackup\Models\BackupRun;
 
 /**
  * The backup dashboard. Access is decided by the route middleware (viewDbBackup). Actions take a history row id;
